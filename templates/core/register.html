@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+
+{% block title %}ثبت‌نام | کلفت‌کده{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card glass">
+    <div class="auth-header">
+      <a href="{% url 'core:home' %}" class="brand">کلفت</a>
+      <div class="tagline">ساخت حساب کاربری جدید</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="tab" type="button" onclick="location.href='{% url 'core:login' %}'">ورود</button>
+      <button class="tab active" type="button">ثبت‌نام جدید</button>
+    </div>
+
+    <form method="POST" class="form" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="input-group">
+        <label>نام کاربری</label>
+        {{ form.username }}
+        {{ form.username.errors }}
+      </div>
+      <div class="input-group">
+        <label>ایمیل (اختیاری)</label>
+        {{ form.email }}
+      </div>
+      <div class="input-group">
+        <label>رمز عبور</label>
+        {{ form.password1 }}
+        {{ form.password1.errors }}
+      </div>
+      <div class="input-group">
+        <label>تایید رمز عبور</label>
+        {{ form.password2 }}
+        {{ form.password2.errors }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">ثبت‌نام</button>
+    </form>
+    <div class="form-footer">قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'core:login' %}">ورود کنید</a></div>
+  </div>
+</div>
+{% endblock %}

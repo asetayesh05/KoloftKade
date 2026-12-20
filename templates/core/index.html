@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+
+{% block title %}داشبورد | کلفت‌کده{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>کلفت‌ترین فرد سال <span class="emoji">🧔‍♂️✨</span></h1>
+  <p>عکس آپلود کنید و از دوستانتان بگذارید رای دهند. هر چه بیشتر رای، کلفت‌ترید!</p>
+</section>
+
+<section class="my-card glass">
+  <div class="rank-badge">شرکت‌کنندگان</div>
+  {% if my_photo %}
+    <img src="{{ my_photo.url }}" alt="پروفایل شما" class="profile-img">
+  {% else %}
+    <div class="no-img">بدون عکس</div>
+  {% endif %}
+  <div class="user-name">{{ user.username }} <span class="me">(شما)</span></div>
+  <div class="vote-count"><span class="num">{{ my_vote_count }}</span> رای گرفته‌اید</div>
+</section>
+
+<section class="leaderboard glass">
+  <h2 class="section-title">رتب‌بندی کلفت‌کده</h2>
+  {% if leaderboard %}
+    <div class="leaderboard-grid">
+      {% for u in leaderboard %}
+        <div class="leader-card glass{% if forloop.first %} top{% endif %}">
+          <div class="card-rank">
+            {% if forloop.first %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}{% endif %}
+          </div>
+          <div class="card-avatar">
+            {% if u.profile.photo %}
+              <img src="{{ u.profile.photo.url }}" alt="">
+            {% else %}
+              <div class="no-img">بدون عکس</div>
+            {% endif %}
+          </div>
+          <div class="card-info">
+            <div class="card-name">{{ u.username }}{% if u.id == user.id %} <span class="me">(شما)</span>{% endif %}</div>
+            <div class="card-votes"><span class="num">{{ u.vote_count }}</span> رای</div>
+          </div>
+          <div class="card-action">
+            {% if u.id == user.id %}
+              <button class="btn btn-sm btn-disabled" disabled>شما</button>
+            {% elif u.id in voted_target_ids %}
+              <button class="btn btn-sm btn-voted" disabled>رای داده‌اید ✅</button>
+            {% else %}
+              <form method="POST" action="{% url 'core:vote' %}" onsubmit="return confirm('رای به {{ u.username }} بدهید؟');">
+                {% csrf_token %}
+                <input type="hidden" name="target_user_id" value="{{ u.id }}">
+                <button type="submit" class="btn btn-sm btn-vote">رای دهی</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="emoji">📭</div>
+      <p>هنوز کسی ثبت‌نام نکرده است. اولین نفر باشید!</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

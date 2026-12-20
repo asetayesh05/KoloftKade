@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block title %}آپلود عکس | کلفت‌کده{% endblock %}
+
+{% block content %}
+<section class="upload-page glass">
+  <h1 class="page-title">آپلود عکس پروفایل</h1>
+  <p class="page-sub">هر چه عکس جذاب‌تر باشد، رای بیشتری می‌گیری.</p>
+
+  {% if profile.photo %}
+    <div class="current-photo">
+      <img src="{{ profile.photo.url }}" alt="عکس فعلی">
+      <div class="photo-label">عکس فعلی شما</div>
+    </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="input-group file-group">
+      <label>انتخاب عکس</label>
+      {{ form.photo }}
+      {{ form.photo.errors }}
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">فقط عکس (jpg, png, webp, gif) تا ۴ مگابایت</p>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">آپلود عکس</button>
+  </form>
+  <div class="form-footer"><a href="{% url 'core:dashboard' %}">بازگشت به داشبورد</a></div>
+</section>
+{% endblock %}

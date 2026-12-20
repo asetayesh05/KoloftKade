@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+
+{% block title %}فید کلفت{% endblock %}
+
+{% block content %}
+<section class="feed-header glass">
+  <h1>فید کلفت <span class="emoji">📸</span></h1>
+  <p>عکس شرکت‌کنندگان — ۳ نفر کلفت‌تر اول، سپس بقیه به صورت تصادفی</p>
+</section>
+
+{% if feed_users %}
+  <div class="feed-grid">
+    {% for u in feed_users %}
+      <article class="feed-card glass{% if forloop.counter <= 3 %} top{% endif %}">
+        <div class="card-avatar">
+          {% if u.profile.photo %}
+            <img src="{{ u.profile.photo.url }}" alt="{{ u.username }}">
+          {% else %}
+            <div class="no-img">بدون عکس</div>
+          {% endif %}
+        </div>
+        <div class="card-info">
+          <div class="card-name">{{ u.username }}</div>
+          <div class="card-votes"><span class="num">{{ u.vote_count }}</span> رای</div>
+          {% if forloop.counter <= 3 %}
+            <div class="card-badge">
+              {% if forloop.counter == 1 %}🥇{% elif forloop.counter == 2 %}🥈{% else %}🥉{% endif %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="card-action">
+          {% if user.is_authenticated %}
+            {% if u.id == user.id %}
+              <button class="btn btn-sm btn-disabled" disabled>شما</button>
+            {% elif u.id in voted_target_ids %}
+              <button class="btn btn-sm btn-voted" disabled>رای داده‌اید ✅</button>
+            {% else %}
+              <form method="POST" action="{% url 'core:vote' %}" onsubmit="return confirm('رای به {{ u.username }} بدهید؟');">
+                {% csrf_token %}
+                <input type="hidden" name="target_user_id" value="{{ u.id }}">
+                <button type="submit" class="btn btn-sm btn-vote">رای دهی</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'core:login' %}" class="btn btn-sm btn-primary">ورود برای رای</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state glass">
+    <div class="emoji">📭</div>
+    <p>هنوز عکسی آپلود نشده است. اولین نفر باشید!</p>
+    {% if user.is_authenticated %}
+      <a href="{% url 'core:upload_photo' %}" class="btn btn-primary btn-full">آپلود عکس</a>
+    {% else %}
+      <a href="{% url 'core:register' %}" class="btn btn-primary btn-full">ثبت‌نام و آپلود</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

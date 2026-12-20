@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}کلفت{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">
+      کلفت <span class="badge">فید</span>
+    </div>
+    <div class="nav-actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'core:home' %}" class="btn btn-outline">فید</a>
+        <a href="{% url 'core:dashboard' %}" class="btn btn-outline">داشبورد</a>
+        <a href="{% url 'core:upload_photo' %}" class="btn btn-outline">آپلود عکس</a>
+        <a href="{% url 'core:logout' %}" class="btn btn-primary">خروج</a>
+      {% else %}
+        <a href="{% url 'core:login' %}" class="btn btn-primary">ورود</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const msgs = document.querySelector('.messages');
+      if (msgs) {
+        msgs.style.opacity = '0';
+        setTimeout(() => msgs.remove(), 400);
+      }
+    }, 5000);
+  </script>
+</body>
+</html>

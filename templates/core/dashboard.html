@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block title %}داشبورد | کلفت{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>داشبورد شما <span class="emoji">👤</span></h1>
+  <p>وضعیت شما دررتبه‌بندی کلفت.</p>
+</section>
+
+<section class="my-card glass">
+  <div class="rank-badge">پروفایل شما</div>
+  {% if my_photo %}
+    <img src="{{ my_photo.url }}" alt="پروفایل شما" class="profile-img">
+  {% else %}
+    <div class="no-img">بدون عکس</div>
+    <div class="form-footer" style="margin-top:10px;"><a href="{% url 'core:upload_photo' %}" class="btn btn-primary btn-full">آپلود عکس پروفایل</a></div>
+  {% endif %}
+  <div class="user-name">{{ user.username }} <span class="me">(شما)</span></div>
+  <div class="vote-count"><span class="num">{{ my_vote_count }}</span> رای گرفته‌اید</div>
+</section>
+
+<section class="leaderboard glass">
+  <h2 class="section-title">بازگشت به فید</h2>
+  <div class="form-footer" style="text-align:center;">
+    <a href="{% url 'core:home' %}" class="btn btn-primary">مشاهده فید کلفت</a>
+  </div>
+</section>
+{% endblock %}

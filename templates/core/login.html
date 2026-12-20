@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+
+{% block title %}ورود | کلفت‌کده{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card glass">
+    <div class="auth-header">
+      <a href="{% url 'core:home' %}" class="brand">کلفت</a>
+      <div class="tagline">ورود به حساب کاربری</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="tab active" type="button">ورود</button>
+      <button class="tab" type="button" onclick="location.href='{% url 'core:register' %}'">ثبت‌نام جدید</button>
+    </div>
+
+    <form method="POST" class="form" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="input-group">
+        <label>نام کاربری</label>
+        {{ form.username }}
+      </div>
+      <div class="input-group">
+        <label>رمز عبور</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">ورود</button>
+    </form>
+    <div class="form-footer">هنوز حساب ندارید؟ <a href="{% url 'core:register' %}">ثبت‌نام کنید</a></div>
+  </div>
+</div>
+{% endblock %}
